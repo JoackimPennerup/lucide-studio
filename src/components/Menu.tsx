@@ -70,6 +70,7 @@ import { toast } from "sonner";
 import { offify } from "@/lib/offify";
 import { flip } from "@/lib/flip";
 import { format } from '@/lib/format'
+import { isAdminToolsEnabled } from '@/lib/admin-tools'
 
 const useIsFullscreen = () => {
   const [isFullscreen, setIsFullscreen] = useState(
@@ -117,6 +118,7 @@ export const Menu = ({
   const isFullscreen = useIsFullscreen();
   const { theme, setTheme } = useTheme();
   const session = useSession();
+  const showAdminTools = isAdminToolsEnabled(session.data?.user?.image);
 
   const [isScaleDialogOpen, setIsScaleDialogOpen] = useState(false);
   const scaleDialogForm = useForm<z.infer<typeof scaleDialogSchema>>({
@@ -211,7 +213,7 @@ export const Menu = ({
               <DraftingCompassIcon />
               Arcify
             </MenubarItem>
-            {JSON.parse(session.data?.user?.image || "{}").role === "admin" && (
+            {showAdminTools && (
               <MenubarItem
                 onClick={async () => {
                   const promise = offify(value);

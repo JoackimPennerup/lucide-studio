@@ -33,6 +33,7 @@ import { useSession } from "next-auth/react";
 import { INode } from "svgson";
 import { nodesToSvg } from "@/lib/nodes-to-svg";
 import { pathToPathNode } from "@/lib/path-to-path-node";
+import { isAdminToolsEnabled } from "@/lib/admin-tools";
 
 interface IconEditorProps {
   value: string;
@@ -45,6 +46,7 @@ export const IconEditor = ({ value, onChange }: IconEditorProps) => {
   const [focus, setFocus] = useState(false);
   const [selected, setSelected] = useSelection();
   const [nextValue, setNextValue] = useState<string | undefined>(undefined);
+  const showAdminTools = isAdminToolsEnabled(session.data?.user?.image);
 
   const onSelect = debounce((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const { selectionStart, selectionEnd } = e.target;
@@ -252,7 +254,7 @@ export const IconEditor = ({ value, onChange }: IconEditorProps) => {
                   Circlify
                 </ContextMenuItem>
               )}
-            {JSON.parse(session.data?.user?.image || "{}").role === "admin" && (
+            {showAdminTools && (
               <>
                 <ContextMenuItem
                   className="gap-1.5"

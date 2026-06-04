@@ -6,7 +6,9 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "hook:convert-svg": "node scripts/local-convert-svg-hook.mjs",
+    "hook:smoke": "node scripts/smoke-convert-svg-hook.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.3",
